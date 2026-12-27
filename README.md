@@ -5,6 +5,10 @@ guaranteed solutions, feature-based difficulty evaluation, and an
 ELO-style skill rating that targets each new level at the player's
 current ability.
 
+![Architecture](images/architecture.svg)
+
+![Difficulty and ELO](images/difficulty-elo.svg)
+
 ## How it works
 
 - **Exact geometry** — Coordinates live in Q(√2): every value is kept as
@@ -45,38 +49,14 @@ main.py          Demo
 tests/           Unit tests
 ```
 
-The layering mirrors the game architecture: pure data and exact
+The layering mirrors the Unity/C# game architecture: pure data and exact
 arithmetic at the bottom (`scalar`, `pieces`), core rules in the middle
 (`generator`, `difficulty`, `elo`, `board`), and session orchestration
 on top (`session`), ready to sit under a game-object / UI layer.
 
-## Run
+## Documents & media
 
-```bash
-python3 main.py                              # demo level
-python3 -m unittest discover -s tests -v     # tests
-```
-
-No third-party dependencies; Python 3.10+.
-
-## Usage
-
-```python
-import sys; sys.path.insert(0, "src")
-from tangrade import LevelSession, SkillRatingTracker
-
-tracker = SkillRatingTracker(rating=1200.0)
-session = LevelSession.new_level(tracker)   # difficulty ≈ rating ± 50
-for placement in session.puzzle.solution:   # (player moves go here)
-    session.place(placement)
-session.foreground_time = 75.0
-delta = session.finish(tracker)
-print(f"rating {tracker.rating:.1f} ({delta:+.2f})")
-```
-
-## Architecture & difficulty model
-
-![Architecture](images/architecture.svg)
-
-![Difficulty and ELO](images/difficulty-elo.svg)
-
+- `docs/` — 系統架構文件（`system-architecture.pdf`）：Unity/C# 架構、精確幾何與 ELO 難度模型設計說明。
+- `final/` — 期末成果簡報（`pitch-deck.pdf`）：最終發表用的投影片。
+- `prelim/` — 期中/初步展示影片（`tangrade.mp4`）：開發中期版本的 gameplay demo。
+- `images/` — README 使用的架構圖與難度/ELO 圖。
