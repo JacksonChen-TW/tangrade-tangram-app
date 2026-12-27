@@ -73,3 +73,10 @@ session.foreground_time = 75.0
 delta = session.finish(tracker)
 print(f"rating {tracker.rating:.1f} ({delta:+.2f})")
 ```
+
+## Architecture & difficulty model
+
+![Architecture](images/architecture.svg)
+
+![Difficulty and ELO](images/difficulty-elo.svg)
+
